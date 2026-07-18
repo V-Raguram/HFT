@@ -1,0 +1,43 @@
+# ⚡ FPGA Tick-to-Trade Engine — BSE (BOLT Plus / T7) Model
+
+A SystemVerilog **high-frequency-trading datapath** modeled on the Bombay Stock
+Exchange's BOLT Plus platform (Deutsche Börse T7 architecture): raw Ethernet
+bytes in → hardware order book → strategy trigger → SEBI-style risk checks →
+binary exchange order out. Built block by block, every block with its own
+deep-dive doc and self-checking testbench.
+
+> Educational model — not connected to any live market. Protocols are realistic
+> simplifications of T7's EOBI/ETI wire formats. All RTL is written in a
+> synthesizable style.
+
+## 📐 Start here
+
+- **[docs/DESIGN.md](docs/DESIGN.md)** — architecture, block diagram, BSE/T7
+  background, conventions, roadmap
+- **[docs/blocks/](docs/blocks/)** — one theory + spec document per block
+
+## 🧱 Pipeline status
+
+| # | Block | Role | Status |
+|---|-------|------|--------|
+| ① | `eth_mac_rx` | Ethernet II parse, MAC/EtherType filter, cut-through payload | ✅ 8/8 tests |
+| ② | `ipv4_udp_rx` | IPv4/UDP parse, multicast group + port filter | ⬜ next |
+| ③ | `md_decoder` | EOBI-style market-data message decoder | ⬜ |
+| ④ | `order_book` | Price-level book, Best Bid/Offer output | ⬜ |
+| ⑤ | `hft_pkg` | Shared types & constants | ⬜ |
+| ⑥ | `strategy_engine` | Threshold/momentum trigger | ⬜ |
+| ⑦ | `risk_gate` | Pre-trade risk checks + kill switch | ⬜ |
+| ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer | ⬜ |
+| ⑨ | `session_framer` | Session header + sequence numbers | ⬜ |
+| ⑩ | `latency_monitor` | Tick-to-trade cycle counter | ⬜ |
+
+## 🛠 Build & simulate
+
+Requires [Icarus Verilog](http://iverilog.icarus.com/) 12+ and GTKWave.
+
+```powershell
+.\scripts\run.ps1 -Top tb_eth_mac_rx    # compile + run a block's testbench
+gtkwave .\sim\tb_eth_mac_rx.vcd         # inspect the waveform
+```
+
+Every testbench is self-checking and prints a per-test `PASS`/`FAIL` verdict.

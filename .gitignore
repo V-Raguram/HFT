@@ -1,0 +1,7 @@
+# Generated simulation outputs (rebuild with scripts\run.ps1)
+sim/
+*.vvp
+*.vcd
+
+# GTKWave save files are worth keeping; everything else transient
+*.fst
