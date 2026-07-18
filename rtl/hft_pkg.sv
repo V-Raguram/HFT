@@ -28,6 +28,8 @@ package hft_pkg;
     localparam logic [7:0] EOBI_SIDE_SELL = 8'd2;
 
     // T7 ETI order entry (TX path)
+    localparam logic [15:0] TID_SESSION_LOGON    = 16'd10000;
+    localparam logic [15:0] TID_HEARTBEAT        = 16'd10011;
     localparam logic [15:0] TID_NEW_ORDER_SINGLE = 16'd10100;
     localparam logic [31:0] BLEN_NEW_ORDER       = 32'd32;   // our trimmed layout
     localparam logic [7:0]  ORDTYPE_LIMIT        = 8'd2;

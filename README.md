@@ -28,8 +28,8 @@ deep-dive doc and self-checking testbench.
 | ⑥ | `strategy_engine` | Mid-price momentum trigger: reference-snapshot window, spread/liquidity/cooldown gates | ✅ 13/13 tests (incl. 300-update random walk vs model) |
 | ⑦ | `risk_gate` | SEBI-style pre-trade checks: band/qty/notional/gross/rate + sticky gap-kill switch | ✅ 13/13 tests (incl. 300-order storm vs model) |
 | ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer (TID 10100, IOC limit, hardware ClOrdID) | ✅ 7/7 tests |
-| ⑨ | `session_framer` | Session header + sequence numbers | ⬜ next |
-| ⑩ | `latency_monitor` | Tick-to-trade cycle counter | ⬜ |
+| ⑨ | `session_framer` | ETI session layer: logon, MsgSeqNum, heartbeats, 4-byte-peek cut-through framing | ✅ 9/9 tests |
+| ⑩ | `latency_monitor` | Tick-to-trade cycle counter | ⬜ next |
 
 ## 🛠 Build & simulate
 
