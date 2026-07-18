@@ -25,8 +25,8 @@ deep-dive doc and self-checking testbench.
 | ③ | `md_decoder` | EOBI-style decoder: little-endian messages, seq-gap detection, normalized book commands | ✅ 12/12 tests |
 | ④ | `order_book` | Top-N sorted price-level book, single-cycle updates, BBO + trade tape | ✅ 13/13 tests (incl. 1000-op random storm vs golden model) |
 | ⑤ | `hft_pkg` | Shared types & constants | ✅ v1 (grows as needed) |
-| ⑥ | `strategy_engine` | Threshold/momentum trigger | ⬜ next |
-| ⑦ | `risk_gate` | Pre-trade risk checks + kill switch | ⬜ |
+| ⑥ | `strategy_engine` | Mid-price momentum trigger: reference-snapshot window, spread/liquidity/cooldown gates | ✅ 13/13 tests (incl. 300-update random walk vs model) |
+| ⑦ | `risk_gate` | Pre-trade risk checks + kill switch | ⬜ next |
 | ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer | ⬜ |
 | ⑨ | `session_framer` | Session header + sequence numbers | ⬜ |
 | ⑩ | `latency_monitor` | Tick-to-trade cycle counter | ⬜ |
