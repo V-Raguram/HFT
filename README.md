@@ -22,9 +22,9 @@ deep-dive doc and self-checking testbench.
 |---|-------|------|--------|
 | ① | `eth_mac_rx` | Ethernet II parse, MAC/EtherType filter, cut-through payload | ✅ 8/8 tests |
 | ② | `ipv4_udp_rx` | IPv4/UDP parse + validate, multicast group + port filter, `tlast` regeneration | ✅ 12/12 tests |
-| ③ | `md_decoder` | EOBI-style market-data message decoder | ⬜ next |
-| ④ | `order_book` | Price-level book, Best Bid/Offer output | ⬜ |
-| ⑤ | `hft_pkg` | Shared types & constants | ⬜ |
+| ③ | `md_decoder` | EOBI-style decoder: little-endian messages, seq-gap detection, normalized book commands | ✅ 12/12 tests |
+| ④ | `order_book` | Price-level book, Best Bid/Offer output | ⬜ next |
+| ⑤ | `hft_pkg` | Shared types & constants | ✅ v1 (grows as needed) |
 | ⑥ | `strategy_engine` | Threshold/momentum trigger | ⬜ |
 | ⑦ | `risk_gate` | Pre-trade risk checks + kill switch | ⬜ |
 | ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer | ⬜ |
