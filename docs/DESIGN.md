@@ -116,9 +116,9 @@ ASCII fallback (same thing):
 | ① | `eth_mac_rx` | Parse Ethernet II frames, filter by MAC + EtherType, strip header, stream payload | ✅ |
 | ② | `ipv4_udp_rx` | Parse IPv4 + UDP headers, filter multicast group/port, stream UDP payload | ✅ |
 | ③ | `md_decoder` | Decode EOBI-style binary messages into normalized book-update commands | ✅ |
-| ④ | `order_book` | Maintain bid/ask price levels, output Best Bid/Offer (BBO) on every change | 🔨 next |
+| ④ | `order_book` | Maintain bid/ask price levels, output Best Bid/Offer (BBO) on every change | ✅ |
 | ⑤ | `hft_pkg` | Shared package: message constants, command opcodes | ✅ v1 (grows as needed) |
-| ⑥ | `strategy_engine` | Configurable threshold/momentum trigger → order decision (side, price, qty) | ⬜ |
+| ⑥ | `strategy_engine` | Configurable threshold/momentum trigger → order decision (side, price, qty) | 🔨 next |
 | ⑦ | `risk_gate` | Max qty / max notional / order-rate limit / kill switch, else order blocked | ⬜ |
 | ⑧ | `eti_encoder` | Serialize order decision into ETI-style NewOrderSingle bytes | ⬜ |
 | ⑨ | `session_framer` | Prepend session header, maintain sequence numbers | ⬜ |
