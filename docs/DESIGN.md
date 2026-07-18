@@ -122,7 +122,7 @@ ASCII fallback (same thing):
 | ⑦ | `risk_gate` | Max qty / max notional / order-rate limit / kill switch, else order blocked | ✅ |
 | ⑧ | `eti_encoder` | Serialize order decision into ETI-style NewOrderSingle bytes | ✅ |
 | ⑨ | `session_framer` | Prepend session header, maintain sequence numbers | ✅ |
-| ⑩ | `latency_monitor` | Timestamp packet-in vs order-out, report tick-to-trade in cycles | 🔨 next |
+| ⑩ | `latency_monitor` | Timestamp packet-in vs order-out, report tick-to-trade in cycles | ✅ |
 
 Each block gets: a knowledge doc in `docs/blocks/`, RTL in `rtl/`, and a
 self-checking testbench in `tb/`.
@@ -193,7 +193,8 @@ HTF_vscode/
 
 After the ten blocks work end-to-end in the top-level testbench:
 
-- [ ] Top-level integration `hft_top` + full tick-to-trade demo waveform
+- [x] Top-level integration `hft_top` + full tick-to-trade demo waveform
+      — **measured 88 cycles (880 ns) @ 100 MHz**, wire SOF → wire SOF
 - [ ] Synthesize with Vivado (free WebPACK) → quote LUT/FF/BRAM usage and Fmax on resume
 - [ ] Widen the datapath to 64-bit @ 156.25 MHz (real 10GbE MAC interface)
 - [ ] FCS (CRC-32) checking in `eth_mac_rx`

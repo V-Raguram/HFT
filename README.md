@@ -10,6 +10,10 @@ deep-dive doc and self-checking testbench.
 > simplifications of T7's EOBI/ETI wire formats. All RTL is written in a
 > synthesizable style.
 
+**📈 Measured tick-to-trade: 88 cycles = 880 ns @ 100 MHz** (wire SOF → wire
+SOF, end-to-end simulation, cut-through at every stage — the order's first
+byte leaves while the triggering market-data frame is still arriving).
+
 ## 📐 Start here
 
 - **[docs/DESIGN.md](docs/DESIGN.md)** — architecture, block diagram, BSE/T7
@@ -29,7 +33,8 @@ deep-dive doc and self-checking testbench.
 | ⑦ | `risk_gate` | SEBI-style pre-trade checks: band/qty/notional/gross/rate + sticky gap-kill switch | ✅ 13/13 tests (incl. 300-order storm vs model) |
 | ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer (TID 10100, IOC limit, hardware ClOrdID) | ✅ 7/7 tests |
 | ⑨ | `session_framer` | ETI session layer: logon, MsgSeqNum, heartbeats, 4-byte-peek cut-through framing | ✅ 9/9 tests |
-| ⑩ | `latency_monitor` | Tick-to-trade cycle counter | ⬜ next |
+| ⑩ | `latency_monitor` | Passive dual-wire tap: tick-to-trade last/min/max in cycles | ✅ |
+| — | `hft_top` | **Full integration**: Ethernet frames in → ETI session frames out | ✅ 7/7 tests, 880 ns tick-to-trade |
 
 ## 🛠 Build & simulate
 
