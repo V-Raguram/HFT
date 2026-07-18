@@ -3,8 +3,8 @@
 // hft_pkg — Block ⑤ of the BSE HFT tick-to-trade pipeline (grown as needed)
 //
 // Shared constants for the EOBI-style market-data protocol and the
-// normalized book-command bus. Compiled before its importers (alphabetical
-// order in scripts/run.ps1 happens to guarantee this; keep the name!).
+// normalized book-command bus. Packages must be compiled before their
+// importers — scripts/run.ps1 passes this file to iverilog first.
 //=============================================================================
 
 package hft_pkg;
@@ -26,6 +26,12 @@ package hft_pkg;
     // EOBI side encoding on the wire
     localparam logic [7:0] EOBI_SIDE_BUY  = 8'd1;
     localparam logic [7:0] EOBI_SIDE_SELL = 8'd2;
+
+    // T7 ETI order entry (TX path)
+    localparam logic [15:0] TID_NEW_ORDER_SINGLE = 16'd10100;
+    localparam logic [31:0] BLEN_NEW_ORDER       = 32'd32;   // our trimmed layout
+    localparam logic [7:0]  ORDTYPE_LIMIT        = 8'd2;
+    localparam logic [7:0]  TIF_IOC              = 8'd3;     // immediate-or-cancel
 
     // normalized book-command bus
     localparam logic [1:0] OP_ADD    = 2'd0;   // add qty at price level

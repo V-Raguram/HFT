@@ -9,8 +9,11 @@ Set-Location $root
 
 New-Item -ItemType Directory -Force "$root\sim" | Out-Null
 
-# Icarus on Windows prefers repo-relative paths
-$rtl = @(Get-ChildItem "rtl\*.sv" | ForEach-Object { "rtl/$($_.Name)" })
+# Icarus on Windows prefers repo-relative paths.
+# Packages must be compiled before their importers -> hft_pkg goes first.
+$rtl = @("rtl/hft_pkg.sv") + @(Get-ChildItem "rtl\*.sv" |
+        Where-Object { $_.Name -ne "hft_pkg.sv" } |
+        ForEach-Object { "rtl/$($_.Name)" })
 $tb  = "tb/$Top.sv"
 
 if (-not (Test-Path $tb)) {
