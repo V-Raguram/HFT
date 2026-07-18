@@ -26,8 +26,8 @@ deep-dive doc and self-checking testbench.
 | ④ | `order_book` | Top-N sorted price-level book, single-cycle updates, BBO + trade tape | ✅ 13/13 tests (incl. 1000-op random storm vs golden model) |
 | ⑤ | `hft_pkg` | Shared types & constants | ✅ v1 (grows as needed) |
 | ⑥ | `strategy_engine` | Mid-price momentum trigger: reference-snapshot window, spread/liquidity/cooldown gates | ✅ 13/13 tests (incl. 300-update random walk vs model) |
-| ⑦ | `risk_gate` | Pre-trade risk checks + kill switch | ⬜ next |
-| ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer | ⬜ |
+| ⑦ | `risk_gate` | SEBI-style pre-trade checks: band/qty/notional/gross/rate + sticky gap-kill switch | ✅ 13/13 tests (incl. 300-order storm vs model) |
+| ⑧ | `eti_encoder` | ETI-style NewOrderSingle serializer | ⬜ next |
 | ⑨ | `session_framer` | Session header + sequence numbers | ⬜ |
 | ⑩ | `latency_monitor` | Tick-to-trade cycle counter | ⬜ |
 

@@ -119,8 +119,8 @@ ASCII fallback (same thing):
 | ④ | `order_book` | Maintain bid/ask price levels, output Best Bid/Offer (BBO) on every change | ✅ |
 | ⑤ | `hft_pkg` | Shared package: message constants, command opcodes | ✅ v1 (grows as needed) |
 | ⑥ | `strategy_engine` | Configurable threshold/momentum trigger → order decision (side, price, qty) | ✅ |
-| ⑦ | `risk_gate` | Max qty / max notional / order-rate limit / kill switch, else order blocked | 🔨 next |
-| ⑧ | `eti_encoder` | Serialize order decision into ETI-style NewOrderSingle bytes | ⬜ |
+| ⑦ | `risk_gate` | Max qty / max notional / order-rate limit / kill switch, else order blocked | ✅ |
+| ⑧ | `eti_encoder` | Serialize order decision into ETI-style NewOrderSingle bytes | 🔨 next |
 | ⑨ | `session_framer` | Prepend session header, maintain sequence numbers | ⬜ |
 | ⑩ | `latency_monitor` | Timestamp packet-in vs order-out, report tick-to-trade in cycles | ⬜ |
 
