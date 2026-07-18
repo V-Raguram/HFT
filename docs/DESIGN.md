@@ -113,9 +113,9 @@ ASCII fallback (same thing):
 
 | # | Module | One-liner | Status |
 |---|--------|-----------|--------|
-| ① | `eth_mac_rx` | Parse Ethernet II frames, filter by MAC + EtherType, strip header, stream payload | 🔨 in progress |
-| ② | `ipv4_udp_rx` | Parse IPv4 + UDP headers, filter multicast group/port, stream UDP payload | ⬜ |
-| ③ | `md_decoder` | Decode EOBI-style binary messages into normalized book-update commands | ⬜ |
+| ① | `eth_mac_rx` | Parse Ethernet II frames, filter by MAC + EtherType, strip header, stream payload | ✅ |
+| ② | `ipv4_udp_rx` | Parse IPv4 + UDP headers, filter multicast group/port, stream UDP payload | ✅ |
+| ③ | `md_decoder` | Decode EOBI-style binary messages into normalized book-update commands | 🔨 next |
 | ④ | `order_book` | Maintain bid/ask price levels, output Best Bid/Offer (BBO) on every change | ⬜ |
 | ⑤ | `hft_pkg` | Shared package: message structs, constants, stream conventions | ⬜ (grown as needed) |
 | ⑥ | `strategy_engine` | Configurable threshold/momentum trigger → order decision (side, price, qty) | ⬜ |
@@ -139,6 +139,7 @@ Every block connects with the same AXI-Stream-inspired byte interface:
 | `tvalid` | out | `tdata`/`tlast` are valid this cycle |
 | `tready` | in | Consumer accepts the byte this cycle |
 | `tlast` | out | This byte is the final byte of the packet |
+| `tuser` | out | *(optional sideband)* **abort** — asserted with `tlast` when the packet turned out bad after bytes were already forwarded (cut-through has no takebacks); consumers roll back |
 
 **Rules** (these are the real AXI-Stream rules):
 1. A byte transfers on a rising clock edge where `tvalid && tready` are both high.
